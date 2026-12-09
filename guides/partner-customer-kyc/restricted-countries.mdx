@@ -44,20 +44,6 @@ Three fields carry a country value. Check each one against the list above before
 
 A KYB submission is restricted if **any** of its people is a national of a listed country, not only when the company itself is incorporated in one.
 
-## Match on all three spellings
-
-These fields accept more than the two-letter code. ISO alpha-2 is preferred, but **alpha-3 and full country names are also accepted and normalized**, so a screen that only compares against `RU` will miss `RUS` and `Russia`.
-
-Match case-insensitively against all three forms:
-
-```text
-RU    RUS    Russia
-IR    IRN    Iran
-KP    PRK    North Korea
-```
-
-Watch for the alternate long names your own data may carry — `Islamic Republic of Iran`, `Democratic People's Republic of Korea`, `Burma` for Myanmar, `Syrian Arab Republic`, `Bolivarian Republic of Venezuela`. Normalizing to alpha-2 before you compare is the safest approach.
-
 ## Changes to this list
 
 The list changes as sanctions regimes change. Treat it as current at the time of reading rather than fixed, and re-check it before any new market launch. Contact Holdstation if you need to confirm the status of a jurisdiction that is not listed here.
