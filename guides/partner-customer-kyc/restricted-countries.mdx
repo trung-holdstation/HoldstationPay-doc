@@ -1,0 +1,67 @@
+---
+title: "Restricted Countries"
+description: "Jurisdictions Holdstation Pay does not serve, and where to screen for them."
+---
+
+Holdstation Pay does not serve customers or businesses connected to the jurisdictions below. Screen against this list **before** you submit a KYC or KYB record or create an order.
+
+<Warning>
+  Screening is your responsibility as the partner. Submitting a record tied to a restricted jurisdiction can cause the record, the order, or your partner account to be suspended.
+</Warning>
+
+## The list
+
+| Country | ISO 3166-1 alpha-2 |
+|---------|--------------------|
+| Afghanistan | `AF` |
+| Belarus | `BY` |
+| Central African Republic | `CF` |
+| Cuba | `CU` |
+| Ethiopia | `ET` |
+| Iran | `IR` |
+| Iraq | `IQ` |
+| Lebanon | `LB` |
+| Libya | `LY` |
+| Myanmar | `MM` |
+| North Korea | `KP` |
+| Russia | `RU` |
+| Somalia | `SO` |
+| Sudan | `SD` |
+| Syria | `SY` |
+| Venezuela | `VE` |
+| Yemen | `YE` |
+| Zimbabwe | `ZW` |
+
+<Note>
+  `SD` is Sudan. South Sudan (`SS`) is a separate country and is **not** on this list.
+</Note>
+
+## Where to screen
+
+Three fields carry a country value. Check each one against the list above before you send it.
+
+| Field | Where |
+|-------|-------|
+| `nationality` | [Customer KYC](/guides/partner-customer-kyc/kyc-management#fields) — on create and on update |
+| `incorporation_country` | [Business KYB](/guides/partner-business-kyb/field-reference) — the company's country of incorporation |
+| `persons[].nationality` | [Business KYB](/guides/partner-business-kyb/field-reference#persons) — every legal representative and director |
+
+A KYB submission is restricted if **any** of its people is a national of a listed country, not only when the company itself is incorporated in one.
+
+## Match on all three spellings
+
+These fields accept more than the two-letter code. ISO alpha-2 is preferred, but **alpha-3 and full country names are also accepted and normalized**, so a screen that only compares against `RU` will miss `RUS` and `Russia`.
+
+Match case-insensitively against all three forms:
+
+```text
+RU    RUS    Russia
+IR    IRN    Iran
+KP    PRK    North Korea
+```
+
+Watch for the alternate long names your own data may carry — `Islamic Republic of Iran`, `Democratic People's Republic of Korea`, `Burma` for Myanmar, `Syrian Arab Republic`, `Bolivarian Republic of Venezuela`. Normalizing to alpha-2 before you compare is the safest approach.
+
+## Changes to this list
+
+The list changes as sanctions regimes change. Treat it as current at the time of reading rather than fixed, and re-check it before any new market launch. Contact Holdstation if you need to confirm the status of a jurisdiction that is not listed here.
