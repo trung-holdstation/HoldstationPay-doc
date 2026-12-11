@@ -213,9 +213,6 @@
       "destination": "/guides/widget-signature-algorithm"
     }
   ],
-  "openapi": [
-    "https://pay-api.holdstation.com/openapi.yaml"
-  ],
   "api": {
     "baseUrl": "https://pay-api.holdstation.com",
     "auth": {

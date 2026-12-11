@@ -81,26 +81,7 @@ openapi: GET /partners/orders
           "qr_image": "data:image/png;base64,...",
           "external_id": "hpay-ext-001"
         },
-        "payment_info": null,
-        "reference": {
-          "hs_rate": 25000,
-          "usdt_rate": 25500,
-          "token_rate": 1.0,
-          "partner_rate": 25750,
-          "spread": 0.02,
-          "buffer_rate": 0.005,
-          "buffered_rate_usdt": 25628,
-          "buffered_rate_partner": 25750,
-          "addition_share_rate": 0,
-          "partner_override_revenue": 0,
-          "sim_webhook_id": ""
-        },
-        "body": {},
-        "error": null,
-        "created_at": { "seconds": 1700000000, "nanos": 0 },
-        "updated_at": { "seconds": 1700012400, "nanos": 0 },
-        "expired_at": { "seconds": 1700003600, "nanos": 0 }
-      }
+        "payment_info": null
     ],
     "total_count": 1
   }
@@ -143,7 +124,6 @@ The `Order` object returned in list includes all fields from the deposit/withdra
 | `callback` | string | Webhook callback URL |
 | `pay_data` | object | Bank payment details (deposit orders only) — `{ bank_account_name, bank_account_number, bank_bin_code, bank_name, bank_short_code, payment_link, qr_code, qr_image, external_id }` |
 | `payment_info` | object | Bank account for VND payout (withdrawal orders only) — `{ bank_id, full_name, account_type, account_number }` |
-| `reference` | object | Internal rate reference data — `{ hs_rate, usdt_rate, token_rate, partner_rate, spread, buffer_rate, buffered_rate_usdt, buffered_rate_partner, addition_share_rate, partner_override_revenue, sim_webhook_id }` |
 | `body` | object | Raw provider response body |
 | `error` | object | Error details if failed — `{ error_code, error_message, details, retryable, source, timestamp }` |
 | `created_at` | object | Order creation timestamp — `{ seconds, nanos }` |
