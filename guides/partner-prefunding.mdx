@@ -157,11 +157,6 @@ See the full processing state table in [Order Flow → Withdraw Orders](/guides/
 | GET | `/partners/funds` | List all balances |
 | GET | `/partners/funds/balance` | Get balance for a single token |
 | GET | `/partners/funds/deposit-addresses` | List on-chain deposit addresses |
-| POST | `/partners/funds/deposit-vas` | Open a new VND deposit account |
-| GET | `/partners/funds/deposit-vas` | List VND deposit accounts |
-| GET | `/partners/funds/deposit-vas/{va_id}` | Get one VND deposit account by ID |
-| POST | `/partners/funds/deposit-vas/{va_id}/close` | Close a VND deposit account |
-| GET | `/partners/funds/deposit-vas/{va_id}/transactions` | List VND transfers credited through one deposit account |
 | GET | `/partners/funds/logs` | List balance-change history |
 | GET | `/partners/funds/logs/{fund_log_id}` | Get one fund log by ID |
 | POST | `/partners/funds/convert` | Convert a stablecoin balance into another stablecoin |
