@@ -54,6 +54,9 @@ Partner uses this API to create a new withdrawal order. See [Offramp Flow](/guid
     <ParamField body="account_number" type="string" required>
       Bank account number.
     </ParamField>
+    <ParamField body="transfer_note" type="string">
+      Custom memo for the bank transfer, max 100 characters. Must not contain crypto or blockchain terms. Defaults to our reference number when omitted.
+    </ParamField>
   </Expandable>
 </ParamField>
 

@@ -41,7 +41,6 @@ Partners use this API to retrieve the buy and sell exchange rates between USD an
 | Status | When |
 |--------|------|
 | `400` | `currency` is not a supported code. The response lists the codes that are supported. |
-| `503` | No rate is available for that currency right now. Retry shortly. |
 
 <ResponseExample>
 ```json 200
@@ -51,6 +50,10 @@ Partners use this API to retrieve the buy and sell exchange rates between USD an
     "rate": {
       "buy": "25850",
       "sell": "25750"
+    },
+    "updated_at": {
+      "seconds": 1700000000,
+      "nanos": 0
     }
   }
 }
@@ -61,14 +64,6 @@ Partners use this API to retrieve the buy and sell exchange rates between USD an
   "error": "unsupported currency",
   "error_code": "BAD_REQUEST",
   "message": "currency must be one of: VND, PHP"
-}
-```
-
-```json 503
-{
-  "error": "rate unavailable",
-  "error_code": "SERVICE_UNAVAILABLE",
-  "message": "No rate available for PHP right now"
 }
 ```
 </ResponseExample>

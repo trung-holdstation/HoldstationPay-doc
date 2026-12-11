@@ -94,10 +94,14 @@ For a QR payout, decode the code first with [Decode QR](/api-reference/banks/dec
 </ParamField>
 
 <ParamField body="idempotency_key" type="string" required>
-  Idempotency key to ensure the withdrawal is not processed twice.
+  Idempotency key to ensure the withdrawal is not processed twice. Reusing one answers code `4`.
 </ParamField>
 
-<ParamField body="kyc_id" type="string">
+<ParamField body="purpose" type="string">
+  Optional intent label for the payout. Stored immutably.
+</ParamField>
+
+<ParamField body="kyc_id" type="string" required>
   Partner customer KYC id of the payer. The order is rejected if this is missing or does not match a registered KYC record. **Required when the payout currency is not VND.** See [Partner Customer KYC](/guides/partner-customer-kyc/overview).
 </ParamField>
 
@@ -110,7 +114,8 @@ The response carries `success`, a numeric `code` (see [Withdraw Error Codes](/gu
 | `order.fee` | string | Total fee in the order's fiat currency. Use this in place of `total_fee_vnd`. |
 | `order.total_fee_vnd` | number | Total fee in VND. `0` on an order that is not in VND. |
 | `order.outcome_currency` | string | Currency of `outcome`, upper case — `VND`, or the QR currency such as `PHP`. |
-| `missing_fields` | string[] | Present with code `17`. Names the payer KYC fields that are missing or invalid. |
+| `missing_fields` | string[] | Present with code `17`. Names the payer KYC fields that are missing or invalid. Fix the record and create the order again. |
+| `order.payment_info.transfer_note` | string | The note that will actually be sent. When you send none, it is derived from the QR purpose — lower-cased, punctuation removed, and sometimes dropped. Some payout routes send no note at all. |
 
 <Warning>
   `expired_at` can be sooner on a PHP payout than on a VND payout, because the price is held for a shorter time. Confirm before it expires.

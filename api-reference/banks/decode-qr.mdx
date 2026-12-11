@@ -76,7 +76,7 @@ The response also says whether the QR can be paid (`supported`), along with the 
 
 ## Error Codes
 
-When decoding fails, the response includes a non-zero `error_code`:
+When decoding fails, the response carries a non-zero `error_code`. Codes `2` and `3` arrive on an HTTP `200`, so check `error_code` even on a successful status. A text that no parser can read as a QR code answers HTTP `400` with `error_code` `4`.
 
 | `error_code` | Meaning                |
 |--------------|------------------------|
