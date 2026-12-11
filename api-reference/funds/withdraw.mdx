@@ -10,6 +10,21 @@ To actually pay out VND, call [Confirm Withdrawal](/api-reference/funds/confirm-
 
 Use `idempotency_key` to ensure the order is not created twice.
 
+## Choosing the destination
+
+There are two ways to say where the money goes. Send one or the other, never both.
+
+| Destination | Send | Currencies |
+|---|---|---|
+| **Bank account** | `payment_info.bank_id`, `full_name`, `account_type`, `account_number` | VND |
+| **QR code** | `payment_info.qr_code` | The currency of the QR — VND for a VietQR, `PHP` for a Philippine QR |
+
+For a QR payout, decode the code first with [Decode QR](/api-reference/banks/decode-qr), check that `supported` is `true`, and pass the `qr_string` it returns as `payment_info.qr_code`. The payee comes from the QR, so the bank fields are left empty.
+
+<Note>
+  A QR payout in a currency other than VND needs `kyc_id`, and can only be paid with a stablecoin. The order   is then denominated in the QR currency — a PHP payout has its `outcome`, `fee` and `outcome_currency` in PHP.
+</Note>
+
 ## Authentication
 
 <ParamField header="Partner-App-Key" type="string" required>
@@ -27,32 +42,45 @@ Use `idempotency_key` to ensure the order is not created twice.
 ## Body Parameters
 
 <ParamField body="amount" type="string" required>
-  Amount to withdraw.
+  Amount to pay out, above 0, with at most the decimal places of the currency — VND 0, PHP 2.
+
+  For a QR payout: required when the QR carries no amount. When the QR does carry one, either leave this out or send exactly the same amount — a different value is rejected with code `14`.
 </ParamField>
 
 <ParamField body="currency" type="string" required>
-  Currency of the amount. Available values: `vnd`, `token`.
+  Currency of the amount. Available values: `vnd`, `token`, `php`. Not case-sensitive.
+
+  For a QR payout, either leave this empty or send the QR currency.
 </ParamField>
 
 <ParamField body="token_symbol" type="string" required>
-  Token symbol for the withdrawal (e.g., `USDT`, `USDC`, `USD1`).
+  Token symbol debited from your fund balance (e.g., `USDT`, `USDC`, `USD1`). When the payout currency is not VND, only a stablecoin can pay.
 </ParamField>
 
 <ParamField body="payment_info" type="object" required>
-  Bank payment information for the withdrawal recipient.
+  Where the payout goes — either bank account fields or a QR code, never both.
 
   <Expandable title="payment_info">
-    <ParamField body="bank_id" type="integer" required>
-      Bank ID. See [List Banks](/api-reference/banks/list-banks).
+    <ParamField body="qr_code" type="string">
+      The QR text to pay, as returned in `qr_string` by [Decode QR](/api-reference/banks/decode-qr). Send this
+      **instead of** the bank fields below.
     </ParamField>
-    <ParamField body="full_name" type="string" required>
-      Full name of the account holder.
+    <ParamField body="bank_id" type="integer">
+      Bank ID. See [List Banks](/api-reference/banks/list-banks). Required for a bank payout; leave empty when
+      `qr_code` is set.
     </ParamField>
-    <ParamField body="account_type" type="integer" required>
-      Type of account number. `1` = Bank account number, `2` = ATM card number.
+    <ParamField body="full_name" type="string">
+      Full name of the account holder. Required for a bank payout; leave empty when `qr_code` is set.
     </ParamField>
-    <ParamField body="account_number" type="string" required>
-      Bank account number.
+    <ParamField body="account_type" type="integer">
+      Type of account number. `1` = Bank account number, `2` = ATM card number. Required for a bank payout; leave
+      empty when `qr_code` is set.
+    </ParamField>
+    <ParamField body="account_number" type="string">
+      Bank account number. Required for a bank payout; leave empty when `qr_code` is set.
+    </ParamField>
+    <ParamField body="transfer_note" type="string">
+      Optional. Used in place of the purpose text carried by the QR.
     </ParamField>
   </Expandable>
 </ParamField>
@@ -70,8 +98,23 @@ Use `idempotency_key` to ensure the order is not created twice.
 </ParamField>
 
 <ParamField body="kyc_id" type="string">
-  Partner customer KYC id. The order is rejected if this is missing or does not match a registered KYC record. See [Partner Customer KYC](/guides/partner-customer-kyc/overview).
+  Partner customer KYC id of the payer. The order is rejected if this is missing or does not match a registered KYC record. **Required when the payout currency is not VND.** See [Partner Customer KYC](/guides/partner-customer-kyc/overview).
 </ParamField>
+
+## Response
+
+The response carries `success`, a numeric `code` (see [Withdraw Error Codes](/guides/partner-prefunding#withdraw-error-codes)) and the `order`.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `order.fee` | string | Total fee in the order's fiat currency. Use this in place of `total_fee_vnd`. |
+| `order.total_fee_vnd` | number | Total fee in VND. `0` on an order that is not in VND. |
+| `order.outcome_currency` | string | Currency of `outcome`, upper case — `VND`, or the QR currency such as `PHP`. |
+| `missing_fields` | string[] | Present with code `17`. Names the payer KYC fields that are missing or invalid. |
+
+<Warning>
+  `expired_at` can be sooner on a PHP payout than on a VND payout, because the price is held for a shorter time. Confirm before it expires.
+</Warning>
 
 <RequestExample>
 ```json Request
@@ -109,7 +152,7 @@ Use `idempotency_key` to ensure the order is not created twice.
       "processing_state": 23,
       "amount": "100.00",
       "outcome": "2575000",
-      "currency": "token",
+      "currency": "TOKEN",
       "rate": "25750",
       "reference_no": "WITHDRAW-001",
       "callback": "https://yourapp.com/api/webhooks/payment",
@@ -120,12 +163,13 @@ Use `idempotency_key` to ensure the order is not created twice.
       "chain_id": 56,
       "token_address": "0x55d398326f99059ff775485246999027b3197955",
       "recipient": "",
-      "outcome_currency": "vnd",
+      "outcome_currency": "VND",
       "original_rate": "25500",
       "fees": {
         "service_fee": 5000,
         "min_fee": 2000
       },
+      "fee": "5000",
       "total_fee_vnd": 5000,
       "payment_info": {
         "bank_id": 42,
@@ -154,6 +198,49 @@ Use `idempotency_key` to ensure the order is not created twice.
         "nanos": 0
       }
     }
+  }
+}
+```
+
+```json 200 PHP QR payout
+{
+  "message": "success",
+  "data": {
+    "success": true,
+    "code": 0,
+    "error": "",
+    "order": {
+      "id": "770e8400-e29b-41d4-a716-446655440002",
+      "order_type": 2,
+      "state": 1,
+      "amount": "1500.50",
+      "outcome": "1500.50",
+      "currency": "TOKEN",
+      "outcome_currency": "PHP",
+      "fee": "25.00",
+      "total_fee_vnd": 0,
+      "token_address": "0x55d398326f99059ff775485246999027b3197955",
+      "chain_id": 56,
+      "payment_info": {
+        "qr_code": "00020101021128670011ph.ppmi.p2m0111PHPQR...",
+        "transfer_note": ""
+      },
+      "reference_no": "PAYOUT-PH-001",
+      "callback": "https://yourapp.com/api/webhooks/payment"
+    }
+  }
+}
+```
+
+```json 200 Payer KYC invalid
+{
+  "message": "success",
+  "data": {
+    "success": false,
+    "code": 17,
+    "error": "payer kyc has invalid fields",
+    "missing_fields": ["dob", "nationality"],
+    "order": null
   }
 }
 ```

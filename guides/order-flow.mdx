@@ -43,6 +43,31 @@ stateDiagram-v2
     RJ --> [*]
 ```
 
+## Currencies
+
+Every amount on an order carries a currency, given as an ISO 4217 code.
+
+- Requests are **not case-sensitive** — `vnd` and `VND` are both accepted.
+- Responses always return the code in **upper case**: `VND`, `PHP`, or `TOKEN` when the amount is denominated in the token itself.
+- Decimal places follow the currency: VND has 0, PHP has 2.
+- An unsupported code is rejected with HTTP `400`, and the response lists the codes that are supported.
+
+| Field | Meaning |
+|-------|---------|
+| `currency` | Unit of `amount`. `VND` on a deposit order, `TOKEN` on a withdrawal order. |
+| `outcome_currency` | Unit of `outcome`. `TOKEN` on a deposit order, `VND` on a withdrawal order — or the QR currency, such as `PHP`, on a prefunded QR payout. Empty on some older orders; read empty as `VND`. |
+| `fee` | Total fee in the order's own fiat currency. |
+| `total_fee_vnd` | Total fee in VND. `0` on an order that is not in VND. |
+| `rate`, `original_rate` | Units of the order's fiat currency for 1 token. |
+
+<Warning>
+  If you handle any currency other than VND, read `fee` rather than `total_fee_vnd`. `total_fee_vnd` is `0` on those orders, so code that reads it will report a zero fee rather than fail.
+</Warning>
+
+<Note>
+  Today only a prefunded payout that pays a QR code can be denominated in a currency other than VND — see [Create Withdrawal from Fund](/api-reference/funds/withdraw). Orders created through Create Deposit and Create Withdrawal are VND only.
+</Note>
+
 ## Processing States
 
 When the order state is `Processing`, it will have more detailed processing states depending on order type.

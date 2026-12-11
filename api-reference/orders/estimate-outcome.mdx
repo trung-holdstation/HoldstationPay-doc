@@ -23,7 +23,11 @@ Partners can calculate the final amount for a given input amount and order type.
 </ParamField>
 
 <ParamField body="amount" type="string" required>
-  Input amount to calculate. In VND for deposit orders, USD for withdrawal orders.
+  Input amount to calculate. In `currency` for deposit orders, USD for withdrawal orders. Amounts follow the decimal places of the currency: VND 0, PHP 2.
+</ParamField>
+
+<ParamField body="currency" type="string">
+  Fiat currency of the amount and the outcome, as an ISO 4217 code. Defaults to `VND`; `PHP` is also supported. Not case-sensitive.
 </ParamField>
 
 <ParamField body="order_type" type="integer" required>
@@ -46,6 +50,21 @@ Partners can calculate the final amount for a given input amount and order type.
   Optional buffer rate override (fractional). Effective buffer = max(override, configured). Example: `0.005` = 0.5%.
 </ParamField>
 
+## Response
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `outcome` | string | Estimated outcome amount |
+| `rate` | number | Units of `currency` for 1 token |
+| `fee` | string | Estimated fee in `currency`, as a decimal string |
+| `currency` | string | Fiat currency of `rate` and `fee`, upper case |
+| `fee_vnd` | number | Estimated fee in VND. `0` when `currency` is not VND — read `fee` instead. |
+| `fees` | object | Fee breakdown |
+
+<Note>
+  For `order_type` `2` the outcome is returned in `currency`. The payin and payout orders themselves are still created in VND — today only a prefunded payout that pays a QR code produces an order in another currency. See [Create Withdrawal from Fund](/api-reference/funds/withdraw).
+</Note>
+
 <RequestExample>
 ```json
 {
@@ -66,6 +85,8 @@ Partners can calculate the final amount for a given input amount and order type.
   "data": {
     "outcome": "100",
     "rate": 25750,
+    "fee": "5000",
+    "currency": "VND",
     "fee_vnd": 5000,
     "fees": {
       "service_fee": 5000,

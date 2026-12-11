@@ -126,6 +126,36 @@ sequenceDiagram
     Bank-->>P: (via callback) Transfer result
 ```
 
+## Paying a QR Code
+
+A withdraw order can pay a QR code instead of a bank account, and the QR does not have to be in VND — a Philippine QR creates a PHP payout.
+
+<Steps>
+  <Step title="Decode the QR">
+    Call [Decode QR](/api-reference/banks/decode-qr) with the raw payload in `qr_string`, or an image URL in `qr_image_url`. Check that `supported` is `true` before going further — a QR can decode cleanly and still not be payable.
+  </Step>
+  <Step title="Create the withdraw order">
+    Call [`POST /partners/orders/withdraw`](/api-reference/funds/withdraw) with the decoded `qr_string` as `payment_info.qr_code`, leaving the bank fields empty. The payee comes from the QR.
+  </Step>
+  <Step title="Confirm it">
+    Confirm with [Confirm Withdrawal](/api-reference/funds/confirm-withdraw) as usual. The window is shorter on a PHP payout than on a VND payout, because the price is held for less time.
+  </Step>
+</Steps>
+
+| Field | Rule |
+|-------|------|
+| `payment_info.qr_code` | The QR text from `qr_string`. |
+| `payment_info.bank_id`, `full_name`, `account_type`, `account_number` | Leave empty. Sending one alongside `qr_code` is rejected with code `1`. |
+| `payment_info.transfer_note` | Optional. Used in place of the purpose text carried by the QR. |
+| `amount` | Above 0, with at most the currency's decimal places — VND 0, PHP 2. Required when the QR carries no amount; when it does, either omit this or send the same value. |
+| `currency` | Leave empty, or send the QR currency (`vnd`, `php`). |
+| `token_symbol` | When the payout currency is not VND, only a stablecoin can pay. |
+| `kyc_id` | The payer's KYC record. **Required when the payout currency is not VND.** |
+
+<Note>
+  Bank account verification covers Vietnamese banks only, so a payout in another currency has no equivalent lookup — the payee is taken from the QR instead. Read the amount from `qr.amount` rather than the top-level `amount`, since it preserves the currency's decimal places.
+</Note>
+
 ## Processing States Flow
 
 ```mermaid
@@ -178,14 +208,24 @@ See the full processing state table in [Order Flow → Withdraw Orders](/guides/
 
 Both [`POST /partners/orders/withdraw`](/api-reference/funds/withdraw) and [`POST /partners/orders/{order_id}/confirm-withdraw`](/api-reference/funds/confirm-withdraw) return a numeric `code` in the response body when the operation cannot be completed. Use this code to drive retries and partner-side error handling.
 
+Codes `13` to `20` apply to QR payouts. Codes `16` to `20` concern the payer's KYC record, which is required whenever the payout currency is not VND.
+
 | `code` | Name                          | Meaning                                                                                                |
 |--------|-------------------------------|--------------------------------------------------------------------------------------------------------|
-| `1`    | `INVALID_INPUT`               | The request body failed validation (missing or malformed fields, unsupported currency, etc.).          |
-| `2`    | `PARTNER_NOT_FOUND`           | The authenticated partner cannot be resolved.                                                          |
-| `3`    | `INSUFFICIENT_BALANCE`        | The partner's fund balance for the requested token is below the order amount + fees.                   |
-| `4`    | `DUPLICATE_REQUEST`           | The `idempotency_key` has already been used to create another withdraw order.                          |
-| `5`    | `ORDER_NOT_FOUND`             | No order matches the supplied `order_id` (confirm-withdraw only).                                      |
-| `6`    | `ORDER_NOT_OWNED_BY_PARTNER`  | The order exists but belongs to a different partner (confirm-withdraw only).                           |
-| `7`    | `INVALID_ORDER_STATE`         | The order is not in a state that allows confirmation (e.g., already confirmed, expired, or closed).    |
-| `8`    | `INVALID_ORDER_TYPE`          | The order is not a withdraw order (confirm-withdraw only).                                             |
-| `99`   | `INTERNAL_ERROR`              | Unexpected server error; safe to retry after a short backoff.                                          |
+| `1`    | `WITHDRAW_CODE_INVALID_INPUT`               | The request body failed validation. Also covers a bank field sent alongside `qr_code`, a bad amount, or a token that cannot pay the QR.          |
+| `2`    | `WITHDRAW_CODE_PARTNER_NOT_FOUND`           | The authenticated partner cannot be resolved.                                                          |
+| `3`    | `WITHDRAW_CODE_INSUFFICIENT_BALANCE`        | The partner's fund balance for the requested token is below the order amount + fees.                   |
+| `4`    | `WITHDRAW_CODE_DUPLICATE_REQUEST`           | The `idempotency_key` has already been used to create another withdraw order.                          |
+| `5`    | `WITHDRAW_CODE_ORDER_NOT_FOUND`             | No order matches the supplied `order_id` (confirm-withdraw only).                                      |
+| `6`    | `WITHDRAW_CODE_ORDER_NOT_OWNED_BY_PARTNER`  | The order exists but belongs to a different partner (confirm-withdraw only).                           |
+| `7`    | `WITHDRAW_CODE_INVALID_ORDER_STATE`         | The order is not in a state that allows confirmation (e.g., already confirmed, expired, or closed).    |
+| `8`    | `WITHDRAW_CODE_INVALID_ORDER_TYPE`          | The order is not a withdraw order (confirm-withdraw only).                                             |
+| `13`   | `WITHDRAW_CODE_UNSUPPORTED_QR`          | This QR cannot be paid. [Decode QR](/api-reference/banks/decode-qr) returns `supported: false` for it.  |
+| `14`   | `WITHDRAW_CODE_AMOUNT_MISMATCH`         | The QR carries an amount and the `amount` sent is different.                                            |
+| `15`   | `WITHDRAW_CODE_AMOUNT_OUT_OF_RANGE`     | The amount falls outside the range allowed for this QR.                                                 |
+| `16`   | `WITHDRAW_CODE_PAYER_KYC_MISSING`       | `kyc_id` is empty or matches no KYC record.                                                             |
+| `17`   | `WITHDRAW_CODE_PAYER_KYC_INVALID_FIELDS`| The payer KYC record has missing or invalid fields. The `missing_fields` array in the response names them. |
+| `18`   | `WITHDRAW_CODE_PAYER_KYC_NOT_VERIFIED`  | The payer check has not finished yet. Retry shortly.                                                    |
+| `19`   | `WITHDRAW_CODE_PAYER_KYC_REJECTED`      | The payer was refused for this route.                                                                   |
+| `20`   | `WITHDRAW_CODE_KYC_BLOCKED`             | The KYC record is blocked. Also returned by confirm-withdraw.                                           |
+| `99`   | `WITHDRAW_CODE_INTERNAL_ERROR`              | Unexpected server error; safe to retry after a short backoff.                                          |

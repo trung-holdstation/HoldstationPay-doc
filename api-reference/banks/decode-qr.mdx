@@ -1,12 +1,14 @@
 ---
 title: "Decode QR"
 api: "POST https://pay-api.holdstation.com/partners/payment-methods/qr/decode"
-description: "Decode a QR string or image URL into structured payment information."
+description: "Decode a QR string or image URL, and find out whether we can pay it."
 ---
 
 ## Overview
 
 Partners can decode a QR string or QR image URL into structured payment information — bank BIN code, destination account number, amount, and purpose. Pass exactly one of `qr_string` or `qr_image_url` per request.
+
+The response also says whether the QR can be paid (`supported`), along with the QR details and the amount limits. QR schemes beyond VietQR are read, including codes denominated in other currencies such as PHP.
 
 ## Authentication
 
@@ -31,6 +33,46 @@ Partners can decode a QR string or QR image URL into structured payment informat
 <ParamField body="qr_image_url" type="string">
   HTTPS URL pointing to a QR code image. Mutually exclusive with `qr_string`.
 </ParamField>
+
+## Response
+
+`data.data` carries the decoded result. The original fields are unchanged; the rest were added for multi-currency QR support.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `bank_bin_code` | string | Payee bank BIN code |
+| `bank_account_number` | string | Payee account number |
+| `amount` | number | Amount encoded in the QR. Kept for VietQR — see the note below |
+| `purpose` | string | Purpose text from the QR |
+| `qr_string` | string | The QR text that was read. For an image, the text found in it. Pass this as `payment_info.qr_code` to pay the QR from a prefunded balance |
+| `supported` | boolean | `true` when the QR can be paid. `false` when it cannot, or when payout from a fund is not enabled for the partner. Absent means `false` |
+| `qr` | object | QR details. Omitted when the QR was not read for payment |
+| `min_amount` | string | Smallest amount allowed, in the QR currency. Empty means no limit, or no simple range |
+| `max_amount` | string | Largest amount allowed, in the QR currency. Empty means no limit, or no simple range |
+
+### `qr` object
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `qr_type` | string | QR scheme |
+| `country` | string | Country of the QR |
+| `currency` | string | Currency of the QR, for example `PHP` |
+| `amount` | string | Amount in the QR currency. Empty when the QR carries no amount |
+| `merchant_name` | string | Payee name, to show to the payer. Can be empty |
+| `bank_name` | string | Payee bank or wallet name, to show to the payer. Can be empty |
+| `bank_id` | integer | Payee bank id |
+| `bank_bin_code` | string | Payee bank BIN code |
+| `account_number` | string | Payee account number |
+| `account_type` | integer | Payee account type |
+| `purpose` | string | Purpose text from the QR |
+
+<Warning>
+  Read `supported` before doing anything else with the result. A QR can decode cleanly — `error_code` `0`, fields populated — and still not be payable.
+</Warning>
+
+<Note>
+  The top-level `amount` is a number and is kept for VietQR. For every other QR scheme read `qr.amount` instead, which is a string and preserves the currency's decimal places. `min_amount` and `max_amount` are a guide only — an amount at the edge of the range can still be refused.
+</Note>
 
 ## Error Codes
 
@@ -58,7 +100,7 @@ When decoding fails, the response includes a non-zero `error_code`:
 </RequestExample>
 
 <ResponseExample>
-```json 200 Success
+```json 200 VietQR
 {
   "message": "success",
   "data": {
@@ -66,7 +108,73 @@ When decoding fails, the response includes a non-zero `error_code`:
       "bank_bin_code": "970436",
       "bank_account_number": "1234567890",
       "amount": 1000000,
-      "purpose": "Test payment"
+      "purpose": "Test payment",
+      "qr_string": "00020101021238570010A000000727012700069704360113VQRQ12345678900208QRIBFTTA53037045802VN62160812Test payment6304ABCD",
+      "supported": true,
+      "qr": {
+        "qr_type": "VIETQR",
+        "country": "VN",
+        "currency": "VND",
+        "amount": "1000000",
+        "merchant_name": "CONG TY ABC",
+        "bank_name": "Vietcombank",
+        "bank_id": 1,
+        "bank_bin_code": "970436",
+        "account_number": "1234567890",
+        "account_type": 1,
+        "purpose": "Test payment"
+      },
+      "min_amount": "10000",
+      "max_amount": "500000000"
+    },
+    "error": "",
+    "error_code": 0,
+    "message": ""
+  }
+}
+```
+
+```json 200 PHP QR
+{
+  "message": "success",
+  "data": {
+    "data": {
+      "bank_bin_code": "",
+      "bank_account_number": "09171234567",
+      "amount": 0,
+      "purpose": "",
+      "qr_string": "00020101021128670011ph.ppmi.p2m0111PHPQR...",
+      "supported": true,
+      "qr": {
+        "qr_type": "QRPH",
+        "country": "PH",
+        "currency": "PHP",
+        "amount": "1500.50",
+        "merchant_name": "SARI SARI STORE",
+        "bank_name": "GCash",
+        "bank_id": 0,
+        "bank_bin_code": "",
+        "account_number": "09171234567",
+        "account_type": 1,
+        "purpose": ""
+      },
+      "min_amount": "1.00",
+      "max_amount": "50000.00"
+    },
+    "error": "",
+    "error_code": 0,
+    "message": ""
+  }
+}
+```
+
+```json 200 Not Payable
+{
+  "message": "success",
+  "data": {
+    "data": {
+      "qr_string": "00020101021128670011...",
+      "supported": false
     },
     "error": "",
     "error_code": 0,
