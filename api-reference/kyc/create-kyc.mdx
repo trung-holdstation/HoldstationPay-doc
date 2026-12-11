@@ -42,11 +42,11 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
   Customer date of birth in ISO `YYYY-MM-DD` format.
 </ParamField>
 
-<ParamField body="email" type="string">
+<ParamField body="email" type="string" required>
   Email. Required if `phone` is not provided.
 </ParamField>
 
-<ParamField body="phone" type="string">
+<ParamField body="phone" type="string" required>
   Phone number. Required if `email` is not provided.
 </ParamField>
 
@@ -74,7 +74,7 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
   Identity document issue date in ISO `YYYY-MM-DD` format.
 </ParamField>
 
-<ParamField body="date_of_expiry" type="string">
+<ParamField body="date_of_expiry" type="string" required>
   Optional. Identity document expiry date in ISO `YYYY-MM-DD` format. Omit when the document does not expire.
 </ParamField>
 

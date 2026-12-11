@@ -89,7 +89,7 @@ For a QR payout, decode the code first with [Decode QR](/api-reference/banks/dec
   Callback URL for receiving withdrawal status updates.
 </ParamField>
 
-<ParamField body="reference_no" type="string">
+<ParamField body="reference_no" type="string" required>
   Optional. Use this to map the Holdstation Pay order to your internal order. Must be unique per partner.
 </ParamField>
 
@@ -115,6 +115,7 @@ The response carries `success`, a numeric `code` (see [Withdraw Error Codes](/gu
 | `order.total_fee_vnd` | number | Total fee in VND. `0` on an order that is not in VND. |
 | `order.outcome_currency` | string | Currency of `outcome`, upper case — `VND`, or the QR currency such as `PHP`. |
 | `missing_fields` | string[] | Present with code `17`. Names the payer KYC fields that are missing or invalid. Fix the record and create the order again. |
+| `order.payment_info.qr_type` | string | The QR scheme that was paid, set on a QR payout. |
 | `order.payment_info.transfer_note` | string | The note that will actually be sent. When you send none, it is derived from the QR purpose — lower-cased, punctuation removed, and sometimes dropped. Some payout routes send no note at all. |
 
 <Warning>

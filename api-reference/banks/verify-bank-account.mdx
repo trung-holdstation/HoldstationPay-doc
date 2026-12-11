@@ -6,7 +6,9 @@ description: "Verify a bank account number and retrieve account holder informati
 
 ## Overview
 
-Partners can verify bank account numbers to confirm the account holder's name before initiating withdrawals.
+Partners can verify bank account numbers to confirm the account holder's name before initiating payouts.
+
+The response returns `bank`, `account_name`, `account_number` and `account_type` (`1` = account number, `2` = card number). Carry `bank.id`, `account_name` and `account_type` straight into `payment_info` when you create the order.
 
 ## Authentication
 
@@ -54,7 +56,8 @@ Partners can verify bank account numbers to confirm the account holder's name be
       "updated_at": { "seconds": 1700000000, "nanos": 0 }
     },
     "account_name": "NGUYEN VAN A",
-    "account_number": "1234567890"
+    "account_number": "1234567890",
+    "account_type": 1
   }
 }
 ```

@@ -31,12 +31,16 @@ Revoke a virtual account and mark it as expired in Holdstation Pay. Revoked acco
 {
   "message": "success",
   "data": {
-    "merchant_id": "MID123",
-    "va_account": "1234567890",
-    "va_status": "4"
+    "merchantId": "MID123",
+    "vaAccount": "1234567890",
+    "vaStatus": "4"
   }
 }
 ```
 </ResponseExample>
 
-`va_status` value `4` indicates the virtual account has been revoked.
+`vaStatus` value `4` indicates the virtual account has been revoked.
+
+<Note>
+  The response body uses camelCase keys (`merchantId`, `vaAccount`, `vaStatus`), unlike the snake_case used elsewhere in the API. The `va_account` path parameter keeps its snake_case name.
+</Note>
