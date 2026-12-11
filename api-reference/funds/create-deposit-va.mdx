@@ -14,7 +14,6 @@ Any bank transfer to any of these accounts credits the same VND fund, and the [B
   Every call opens a **new account with a new account number** — it is not idempotent and does not return an existing one. Store the `id` and `account_number` it returns; call [List VND Deposit Accounts](/api-reference/funds/list-deposit-vas) to retrieve accounts you already hold, rather than calling this endpoint again.
 </Warning>
 
-See [Prefunding Offramp Flow → VND Deposit Accounts](/guides/partner-prefunding#vnd-deposit-accounts) for the workflow.
 
 <Note>
   This endpoint takes no request body.

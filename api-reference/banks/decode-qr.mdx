@@ -1,12 +1,12 @@
 ---
 title: "Decode QR"
 api: "POST https://pay-api.holdstation.com/partners/payment-methods/qr/decode"
-description: "Decode a QR string or image URL, and find out whether we can pay it."
+description: "Decode a QR string, and find out whether we can pay it."
 ---
 
 ## Overview
 
-Partners can decode a QR string or QR image URL into structured payment information — bank BIN code, destination account number, amount, and purpose. Pass exactly one of `qr_string` or `qr_image_url` per request.
+Partners can decode a QR string into structured payment information — bank BIN code, destination account number, amount, and purpose. Send the QR text in `qr_string`.
 
 The response also says whether the QR can be paid (`supported`), along with the QR details and the amount limits. QR schemes beyond VietQR are read, including codes denominated in other currencies such as PHP.
 
@@ -26,12 +26,8 @@ The response also says whether the QR can be paid (`supported`), along with the 
 
 ## Body Parameters
 
-<ParamField body="qr_string" type="string">
-  Raw QR string. Mutually exclusive with `qr_image_url`.
-</ParamField>
-
-<ParamField body="qr_image_url" type="string">
-  HTTPS URL pointing to a QR code image. Mutually exclusive with `qr_string`.
+<ParamField body="qr_string" type="string" required>
+  The QR text to decode, exactly as it was read from the code.
 </ParamField>
 
 ## Response
@@ -76,7 +72,7 @@ The response also says whether the QR can be paid (`supported`), along with the 
 
 ## Error Codes
 
-When decoding fails, the response carries a non-zero `error_code`. Codes `2` and `3` arrive on an HTTP `200`, so check `error_code` even on a successful status. A text that no parser can read as a QR code answers HTTP `400` with `error_code` `4`.
+When decoding fails, the response carries a non-zero `error_code`. A text that no parser can read as a QR code answers HTTP `400` with `error_code` `4`. Codes `2` and `3` relate to reading a QR out of an image, which is no longer accepted — only `qr_string` is.
 
 | `error_code` | Meaning                |
 |--------------|------------------------|
@@ -86,15 +82,9 @@ When decoding fails, the response carries a non-zero `error_code`. Codes `2` and
 | `4`          | Parse failed           |
 
 <RequestExample>
-```json QR String
+```json
 {
   "qr_string": "00020101021238570010A000000727012700069704360113VQRQ12345678900208QRIBFTTA53037045802VN62160812Test payment6304ABCD"
-}
-```
-
-```json QR Image URL
-{
-  "qr_image_url": "https://example.com/qr/order-12345.png"
 }
 ```
 </RequestExample>
