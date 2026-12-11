@@ -120,90 +120,99 @@ One [conversion](/guides/partner-prefunding#converting-between-stablecoins) writ
 <ResponseExample>
 ```json 200
 {
-  "message": "success",
-  "data": {
-    "success": true,
-    "code": 0,
-    "error": "",
-    "logs": [
-      {
-        "id": 5121,
-        "partner_fund_id": 12,
-        "change_type": 5,
-        "change_amount": "999.000000",
-        "fee": "0.000000",
-        "pre_balance": "1500.000000",
-        "post_balance": "2499.000000",
-        "metadata": {
-          "source": "convert",
-          "reference_id": "cvt_01HQ8X2M4K",
-          "convert_ref": "cvt_01HQ8X2M4K",
-          "from_token": "USDT",
-          "to_token": "USDC",
-          "rate": "1"
-        },
-        "caused_at": { "seconds": 1793750062, "nanos": 0 }
+  "success": true,
+  "code": 0,
+  "error": "",
+  "logs": [
+    {
+      "id": 5121,
+      "partner_fund_id": 12,
+      "change_type": 5,
+      "change_amount": "999.000000",
+      "fee": "0.000000",
+      "pre_balance": "1500.000000",
+      "post_balance": "2499.000000",
+      "metadata": {
+        "source": "convert",
+        "reference_id": "cvt_01HQ8X2M4K",
+        "convert_ref": "cvt_01HQ8X2M4K",
+        "from_token": "USDT",
+        "to_token": "USDC",
+        "rate": "1"
       },
-      {
-        "id": 4312,
-        "partner_fund_id": 7,
-        "change_type": 1,
-        "change_amount": "4995000",
-        "fee": "5000",
-        "pre_balance": "12000000",
-        "post_balance": "16995000",
-        "metadata": {
-          "source": "fiat_deposit",
-          "reference_id": "GPAY-TXN-88231",
-          "deposit_va_id": "dva_01HQ8X2M4K",
-          "account_number": "96247100123456",
-          "transaction_id": "GPAY-TXN-88231",
-          "bank_transaction_id": "FT26302991234567",
-          "bank_trace_id": "302991234567",
-          "sender_name": "NGUYEN VAN A",
-          "sender_account": "0123456789",
-          "sender_bank_bin": "970436",
-          "transfer_content": "NAP TIEN PARTNER XYZ",
-          "paid_at": "2026-10-29T04:02:51Z"
-        },
-        "caused_at": { "seconds": 1793746971, "nanos": 0 }
-      },
-      {
-        "id": 3980,
-        "partner_fund_id": 11,
-        "change_type": 1,
-        "change_amount": "5000.000000",
-        "fee": "0.000000",
-        "pre_balance": "0.000000",
-        "post_balance": "5000.000000",
-        "metadata": {
-          "source": "crypto_deposit",
-          "reference_id": "0x9f2c...a41e",
-          "chain_id": 56,
-          "tx_hash": "0x9f2c8d1b4e7a3f06c25d8b91a7e4f3029c6d5a41e"
-        },
-        "caused_at": { "seconds": 1793660000, "nanos": 0 }
-      },
-      {
-        "id": 3844,
-        "partner_fund_id": 11,
-        "change_type": 2,
-        "change_amount": "-250.000000",
-        "fee": "0.500000",
-        "pre_balance": "5250.500000",
-        "post_balance": "5000.500000",
-        "metadata": {
-          "source": "withdraw",
-          "reference_id": "550e8400-e29b-41d4-a716-446655440000",
-          "order_id": "550e8400-e29b-41d4-a716-446655440000"
-        },
-        "caused_at": { "seconds": 1793570000, "nanos": 0 }
+      "caused_at": {
+        "seconds": 1793750062,
+        "nanos": 0
       }
-    ],
-    "total_count": 4,
-    "page": 1,
-    "page_size": 20
-  }
+    },
+    {
+      "id": 4312,
+      "partner_fund_id": 7,
+      "change_type": 1,
+      "change_amount": "4995000",
+      "fee": "5000",
+      "pre_balance": "12000000",
+      "post_balance": "16995000",
+      "metadata": {
+        "source": "fiat_deposit",
+        "reference_id": "GPAY-TXN-88231",
+        "deposit_va_id": "dva_01HQ8X2M4K",
+        "account_number": "96247100123456",
+        "transaction_id": "GPAY-TXN-88231",
+        "bank_transaction_id": "FT26302991234567",
+        "bank_trace_id": "302991234567",
+        "sender_name": "NGUYEN VAN A",
+        "sender_account": "0123456789",
+        "sender_bank_bin": "970436",
+        "transfer_content": "NAP TIEN PARTNER XYZ",
+        "paid_at": "2026-10-29T04:02:51Z"
+      },
+      "caused_at": {
+        "seconds": 1793746971,
+        "nanos": 0
+      }
+    },
+    {
+      "id": 3980,
+      "partner_fund_id": 11,
+      "change_type": 1,
+      "change_amount": "5000.000000",
+      "fee": "0.000000",
+      "pre_balance": "0.000000",
+      "post_balance": "5000.000000",
+      "metadata": {
+        "source": "crypto_deposit",
+        "reference_id": "0x9f2c...a41e",
+        "chain_id": 56,
+        "tx_hash": "0x9f2c8d1b4e7a3f06c25d8b91a7e4f3029c6d5a41e"
+      },
+      "caused_at": {
+        "seconds": 1793660000,
+        "nanos": 0
+      }
+    },
+    {
+      "id": 3844,
+      "partner_fund_id": 11,
+      "change_type": 2,
+      "change_amount": "-250.000000",
+      "fee": "0.500000",
+      "pre_balance": "5250.500000",
+      "post_balance": "5000.500000",
+      "metadata": {
+        "source": "withdraw",
+        "reference_id": "550e8400-e29b-41d4-a716-446655440000",
+        "order_id": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "caused_at": {
+        "seconds": 1793570000,
+        "nanos": 0
+      }
+    }
+  ],
+  "total_count": 4,
+  "page": 1,
+  "page_size": 20
 }
 ```
 </ResponseExample>

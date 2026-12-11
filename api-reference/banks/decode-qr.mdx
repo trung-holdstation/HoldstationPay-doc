@@ -92,96 +92,84 @@ When decoding fails, the response carries a non-zero `error_code`. A text that n
 <ResponseExample>
 ```json 200 VietQR
 {
-  "message": "success",
   "data": {
-    "data": {
+    "bank_bin_code": "970436",
+    "bank_account_number": "1234567890",
+    "amount": 1000000,
+    "purpose": "Test payment",
+    "qr_string": "00020101021238570010A000000727012700069704360113VQRQ12345678900208QRIBFTTA53037045802VN62160812Test payment6304ABCD",
+    "supported": true,
+    "qr": {
+      "qr_type": "VIETQR",
+      "country": "VN",
+      "currency": "VND",
+      "amount": "1000000",
+      "merchant_name": "CONG TY ABC",
+      "bank_name": "Vietcombank",
+      "bank_id": 1,
       "bank_bin_code": "970436",
-      "bank_account_number": "1234567890",
-      "amount": 1000000,
-      "purpose": "Test payment",
-      "qr_string": "00020101021238570010A000000727012700069704360113VQRQ12345678900208QRIBFTTA53037045802VN62160812Test payment6304ABCD",
-      "supported": true,
-      "qr": {
-        "qr_type": "VIETQR",
-        "country": "VN",
-        "currency": "VND",
-        "amount": "1000000",
-        "merchant_name": "CONG TY ABC",
-        "bank_name": "Vietcombank",
-        "bank_id": 1,
-        "bank_bin_code": "970436",
-        "account_number": "1234567890",
-        "account_type": 1,
-        "purpose": "Test payment"
-      },
-      "min_amount": "10000",
-      "max_amount": "500000000"
+      "account_number": "1234567890",
+      "account_type": 1,
+      "purpose": "Test payment"
     },
-    "error": "",
-    "error_code": 0,
-    "message": ""
-  }
+    "min_amount": "10000",
+    "max_amount": "500000000"
+  },
+  "error": "",
+  "error_code": 0,
+  "message": ""
 }
 ```
 
 ```json 200 PHP QR
 {
-  "message": "success",
   "data": {
-    "data": {
+    "bank_bin_code": "",
+    "bank_account_number": "09171234567",
+    "amount": 0,
+    "purpose": "",
+    "qr_string": "00020101021128670011ph.ppmi.p2m0111PHPQR...",
+    "supported": true,
+    "qr": {
+      "qr_type": "QRPH",
+      "country": "PH",
+      "currency": "PHP",
+      "amount": "1500.50",
+      "merchant_name": "SARI SARI STORE",
+      "bank_name": "GCash",
+      "bank_id": 0,
       "bank_bin_code": "",
-      "bank_account_number": "09171234567",
-      "amount": 0,
-      "purpose": "",
-      "qr_string": "00020101021128670011ph.ppmi.p2m0111PHPQR...",
-      "supported": true,
-      "qr": {
-        "qr_type": "QRPH",
-        "country": "PH",
-        "currency": "PHP",
-        "amount": "1500.50",
-        "merchant_name": "SARI SARI STORE",
-        "bank_name": "GCash",
-        "bank_id": 0,
-        "bank_bin_code": "",
-        "account_number": "09171234567",
-        "account_type": 1,
-        "purpose": ""
-      },
-      "min_amount": "1.00",
-      "max_amount": "50000.00"
+      "account_number": "09171234567",
+      "account_type": 1,
+      "purpose": ""
     },
-    "error": "",
-    "error_code": 0,
-    "message": ""
-  }
+    "min_amount": "1.00",
+    "max_amount": "50000.00"
+  },
+  "error": "",
+  "error_code": 0,
+  "message": ""
 }
 ```
 
 ```json 200 Not Payable
 {
-  "message": "success",
   "data": {
-    "data": {
-      "qr_string": "00020101021128670011...",
-      "supported": false
-    },
-    "error": "",
-    "error_code": 0,
-    "message": ""
-  }
+    "qr_string": "00020101021128670011...",
+    "supported": false
+  },
+  "error": "",
+  "error_code": 0,
+  "message": ""
 }
 ```
 
 ```json 200 Decode Failed
 {
-  "message": "success",
-  "data": {
-    "data": null,
-    "error": "failed to decode QR image",
-    "error_code": 3,
-    "message": "image decode failed"
-  }
+  "data": null,
+  "error": "failed to decode QR image",
+  "error_code": 3,
+  "message": "image decode failed"
 }
 ```
 </ResponseExample>

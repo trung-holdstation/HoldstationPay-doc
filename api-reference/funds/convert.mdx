@@ -76,78 +76,75 @@ See [Prefunding Offramp Flow → Converting Between Stablecoins](/guides/partner
 <ResponseExample>
 ```json 200
 {
-  "message": "success",
-  "data": {
-    "success": true,
-    "code": 0,
-    "error": "",
-    "rate": "1",
-    "converted_amount": "1000.000000",
-    "received_amount": "999.000000",
+  "success": true,
+  "code": 0,
+  "error": "",
+  "rate": "1",
+  "converted_amount": "1000.000000",
+  "received_amount": "999.000000",
+  "fee": "1.000000",
+  "from_fund": {
+    "id": 11,
+    "partner_id": "partner-xyz",
+    "token": "USDT",
+    "balance": "4000.000000",
+    "fund_type": 1,
+    "updated_at": {
+      "seconds": 1793750062,
+      "nanos": 0
+    }
+  },
+  "to_fund": {
+    "id": 12,
+    "partner_id": "partner-xyz",
+    "token": "USDC",
+    "balance": "2499.000000",
+    "fund_type": 1,
+    "updated_at": {
+      "seconds": 1793750062,
+      "nanos": 0
+    }
+  },
+  "from_log": {
+    "id": 5120,
+    "partner_fund_id": 11,
+    "change_type": 4,
+    "change_amount": "-1000.000000",
     "fee": "1.000000",
-    "from_fund": {
-      "id": 11,
-      "partner_id": "partner-xyz",
-      "token": "USDT",
-      "balance": "4000.000000",
-      "fund_type": 1,
-      "updated_at": {
-        "seconds": 1793750062,
-        "nanos": 0
-      }
+    "pre_balance": "5000.000000",
+    "post_balance": "4000.000000",
+    "caused_at": {
+      "seconds": 1793750062,
+      "nanos": 0
     },
-    "to_fund": {
-      "id": 12,
-      "partner_id": "partner-xyz",
-      "token": "USDC",
-      "balance": "2499.000000",
-      "fund_type": 1,
-      "updated_at": {
-        "seconds": 1793750062,
-        "nanos": 0
-      }
+    "metadata": {
+      "source": "convert",
+      "reference_id": "cvt_01HQ8X2M4K",
+      "convert_ref": "cvt_01HQ8X2M4K",
+      "from_token": "USDT",
+      "to_token": "USDC",
+      "rate": "1"
+    }
+  },
+  "to_log": {
+    "id": 5121,
+    "partner_fund_id": 12,
+    "change_type": 5,
+    "change_amount": "999.000000",
+    "fee": "0.000000",
+    "pre_balance": "1500.000000",
+    "post_balance": "2499.000000",
+    "caused_at": {
+      "seconds": 1793750062,
+      "nanos": 0
     },
-    "from_log": {
-      "id": 5120,
-      "partner_fund_id": 11,
-      "change_type": 4,
-      "change_amount": "-1000.000000",
-      "fee": "1.000000",
-      "pre_balance": "5000.000000",
-      "post_balance": "4000.000000",
-      "caused_at": {
-        "seconds": 1793750062,
-        "nanos": 0
-      },
-      "metadata": {
-        "source": "convert",
-        "reference_id": "cvt_01HQ8X2M4K",
-        "convert_ref": "cvt_01HQ8X2M4K",
-        "from_token": "USDT",
-        "to_token": "USDC",
-        "rate": "1"
-      }
-    },
-    "to_log": {
-      "id": 5121,
-      "partner_fund_id": 12,
-      "change_type": 5,
-      "change_amount": "999.000000",
-      "fee": "0.000000",
-      "pre_balance": "1500.000000",
-      "post_balance": "2499.000000",
-      "caused_at": {
-        "seconds": 1793750062,
-        "nanos": 0
-      },
-      "metadata": {
-        "source": "convert",
-        "reference_id": "cvt_01HQ8X2M4K",
-        "convert_ref": "cvt_01HQ8X2M4K",
-        "from_token": "USDT",
-        "to_token": "USDC",
-        "rate": "1"
-      }
+    "metadata": {
+      "source": "convert",
+      "reference_id": "cvt_01HQ8X2M4K",
+      "convert_ref": "cvt_01HQ8X2M4K",
+      "from_token": "USDT",
+      "to_token": "USDC",
+      "rate": "1"
     }
   }
 }

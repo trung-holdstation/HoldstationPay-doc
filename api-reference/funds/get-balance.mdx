@@ -29,22 +29,19 @@ Partners can query the balance of a specific fund by token symbol.
 <ResponseExample>
 ```json 200
 {
-  "message": "success",
-  "data": {
-    "success": true,
-    "code": 0,
-    "error": "",
-    "fund": {
-      "id": 1,
-      "partner_id": "partner-xyz",
-      "token": "USDT",
-      "balance": "1000.50",
-      "updated_at": {
-        "seconds": 1700000000,
-        "nanos": 0
-      },
-      "fund_type": 1
-    }
+  "success": true,
+  "code": 0,
+  "error": "",
+  "fund": {
+    "id": 1,
+    "partner_id": "partner-xyz",
+    "token": "USDT",
+    "balance": "1000.50",
+    "updated_at": {
+      "seconds": 1700000000,
+      "nanos": 0
+    },
+    "fund_type": 1
   }
 }
 ```

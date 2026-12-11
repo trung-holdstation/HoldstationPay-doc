@@ -34,66 +34,90 @@ List the partner's customer KYC records. Results are paged. `page_size` is cappe
 ```json 200
 {
   "message": "success",
-  "data": [
-    {
-      "id": "cust-001",
-      "name": "Jane Doe",
-      "dob": "1992-03-18",
-      "email": "jane@example.com",
-      "phone": "+84123456789",
-      "address": "123 Le Loi, District 1, Ho Chi Minh City",
-      "id_number": "012345678",
-      "id_type": 1,
-      "sex": 2,
-      "nationality": "VN",
-      "date_of_issue": "2020-01-01",
-      "date_of_expiry": "2030-01-01",
-      "id_front_img": {
-        "file_ref": "f_3c81aa27d904",
-        "content_type": "image/jpeg",
-        "size": 284913
+  "data": {
+    "success": true,
+    "kycs": [
+      {
+        "id": "cust-001",
+        "name": "Jane Doe",
+        "dob": "1992-03-18",
+        "email": "jane@example.com",
+        "phone": "+84123456789",
+        "address": "123 Le Loi, District 1, Ho Chi Minh City",
+        "id_number": "012345678",
+        "id_type": 1,
+        "sex": 2,
+        "nationality": "VN",
+        "date_of_issue": "2020-01-01",
+        "date_of_expiry": "2030-01-01",
+        "id_front_img": {
+          "file_ref": "f_3c81aa27d904",
+          "content_type": "image/jpeg",
+          "size": 284913
+        },
+        "id_back_img": {
+          "file_ref": "f_5d02be48e115",
+          "content_type": "image/jpeg",
+          "size": 271406
+        },
+        "selfie_img": {
+          "file_ref": "f_7e93cf59f226",
+          "content_type": "image/jpeg",
+          "size": 198442
+        },
+        "partner_id": "partner-xyz",
+        "created_at": {
+          "seconds": 1700000000,
+          "nanos": 0
+        },
+        "updated_at": {
+          "seconds": 1700000000,
+          "nanos": 0
+        }
       },
-      "id_back_img": {
-        "file_ref": "f_5d02be48e115",
-        "content_type": "image/jpeg",
-        "size": 271406
-      },
-      "selfie_img": {
-        "file_ref": "f_7e93cf59f226",
-        "content_type": "image/jpeg",
-        "size": 198442
+      {
+        "id": "cust-002",
+        "name": "John Smith",
+        "dob": "1988-11-02",
+        "email": "john@example.com",
+        "phone": "+84987654321",
+        "address": "789 Tran Hung Dao, District 5, Ho Chi Minh City",
+        "id_number": "987654321",
+        "id_type": 1,
+        "sex": 1,
+        "nationality": "VN",
+        "date_of_issue": "2021-06-15",
+        "date_of_expiry": "2031-06-15",
+        "id_front_img": {
+          "file_ref": "f_b140e7ac3381",
+          "content_type": "image/jpeg",
+          "size": 301778
+        },
+        "id_back_img": {
+          "file_ref": "f_c251f8bd4492",
+          "content_type": "image/jpeg",
+          "size": 289115
+        },
+        "selfie_img": {
+          "file_ref": "f_d362a9ce55a3",
+          "content_type": "image/jpeg",
+          "size": 214630
+        },
+        "partner_id": "partner-xyz",
+        "created_at": {
+          "seconds": 1700000000,
+          "nanos": 0
+        },
+        "updated_at": {
+          "seconds": 1700000000,
+          "nanos": 0
+        }
       }
-    },
-    {
-      "id": "cust-002",
-      "name": "John Smith",
-      "dob": "1988-11-02",
-      "email": "john@example.com",
-      "phone": "+84987654321",
-      "address": "789 Tran Hung Dao, District 5, Ho Chi Minh City",
-      "id_number": "987654321",
-      "id_type": 1,
-      "sex": 1,
-      "nationality": "VN",
-      "date_of_issue": "2021-06-15",
-      "date_of_expiry": "2031-06-15",
-      "id_front_img": {
-        "file_ref": "f_b140e7ac3381",
-        "content_type": "image/jpeg",
-        "size": 301778
-      },
-      "id_back_img": {
-        "file_ref": "f_c251f8bd4492",
-        "content_type": "image/jpeg",
-        "size": 289115
-      },
-      "selfie_img": {
-        "file_ref": "f_d362a9ce55a3",
-        "content_type": "image/jpeg",
-        "size": 214630
-      }
-    }
-  ]
+    ],
+    "total_count": 2,
+    "page": 1,
+    "page_size": 20
+  }
 }
 ```
 </ResponseExample>

@@ -29,25 +29,22 @@ Partners can list their deposit addresses for receiving on-chain funds. Each add
 <ResponseExample>
 ```json 200
 {
-  "message": "success",
-  "data": {
-    "success": true,
-    "deposit_addresses": [
-      {
-        "partner_id": "partner-xyz",
-        "chain_id": 56,
-        "address": "0xDEPOSIT_ADDRESS_ON_BSC"
-      },
-      {
-        "partner_id": "partner-xyz",
-        "chain_id": 1,
-        "address": "0xDEPOSIT_ADDRESS_ON_ETH"
-      }
-    ],
-    "total_count": 2,
-    "page": 1,
-    "page_size": 20
-  }
+  "success": true,
+  "deposit_addresses": [
+    {
+      "partner_id": "partner-xyz",
+      "chain_id": 56,
+      "address": "0xDEPOSIT_ADDRESS_ON_BSC"
+    },
+    {
+      "partner_id": "partner-xyz",
+      "chain_id": 1,
+      "address": "0xDEPOSIT_ADDRESS_ON_ETH"
+    }
+  ],
+  "total_count": 2,
+  "page": 1,
+  "page_size": 20
 }
 ```
 </ResponseExample>

@@ -129,32 +129,44 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
 {
   "message": "success",
   "data": {
-    "id": "cust-001",
-    "name": "Jane Doe",
-    "dob": "1992-03-18",
-    "email": "jane.new@example.com",
-    "phone": "+84123456789",
-    "address": "456 Nguyen Hue, District 1, Ho Chi Minh City",
-    "id_number": "012345678",
-    "id_type": 1,
-    "sex": 2,
-    "nationality": "VN",
-    "date_of_issue": "2020-01-01",
-    "date_of_expiry": "2032-01-01",
-    "id_front_img": {
-      "file_ref": "f_3c81aa27d904",
-      "content_type": "image/jpeg",
-      "size": 284913
-    },
-    "id_back_img": {
-      "file_ref": "f_5d02be48e115",
-      "content_type": "image/jpeg",
-      "size": 271406
-    },
-    "selfie_img": {
-      "file_ref": "f_7e93cf59f226",
-      "content_type": "image/jpeg",
-      "size": 198442
+    "success": true,
+    "kyc": {
+      "id": "cust-001",
+      "name": "Jane Doe",
+      "dob": "1992-03-18",
+      "email": "jane.new@example.com",
+      "phone": "+84123456789",
+      "address": "456 Nguyen Hue, District 1, Ho Chi Minh City",
+      "id_number": "012345678",
+      "id_type": 1,
+      "sex": 2,
+      "nationality": "VN",
+      "date_of_issue": "2020-01-01",
+      "date_of_expiry": "2032-01-01",
+      "id_front_img": {
+        "file_ref": "f_3c81aa27d904",
+        "content_type": "image/jpeg",
+        "size": 284913
+      },
+      "id_back_img": {
+        "file_ref": "f_5d02be48e115",
+        "content_type": "image/jpeg",
+        "size": 271406
+      },
+      "selfie_img": {
+        "file_ref": "f_7e93cf59f226",
+        "content_type": "image/jpeg",
+        "size": 198442
+      },
+      "partner_id": "partner-xyz",
+      "created_at": {
+        "seconds": 1700000000,
+        "nanos": 0
+      },
+      "updated_at": {
+        "seconds": 1700000000,
+        "nanos": 0
+      }
     }
   }
 }
