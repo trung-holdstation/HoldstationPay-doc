@@ -40,84 +40,41 @@ curl --request POST \
 ```
 </RequestExample>
 
+<Note>
+  Empty values are left out of the response — a field you do not see is `0` or `""`. `total_fee_vnd` is therefore absent on an order that is not in VND, so treat a missing value as `0` and read `fee` instead. These two answers also carry no top-level `message`.
+</Note>
+
 <ResponseExample>
 ```json 200
 {
-  "message": "success",
   "data": {
     "success": true,
-    "code": 0,
-    "error": "",
     "order": {
-      "id": "550e8400-e29b-41d4-a716-446655440000",
-      "code": 200001,
-      "order_type": 2,
+      "id": "2d7ed04d-0000-4000-8000-000000000001",
+      "order_type": 3,
       "state": 2,
-      "processing_state": 23,
-      "partner_id": "partner-xyz",
-      "user_id": "",
-      "external_id": "",
-      "reference_no": "WITHDRAW-001",
-      "amount": "100.00",
-      "outcome": "2575000",
+      "processing_state": 31,
+      "amount": "38.505747",
       "currency": "TOKEN",
-      "token_address": "",
-      "chain_id": 0,
-      "rate": "25750",
-      "original_rate": "25750",
-      "provider": 0,
-      "recipient": "",
-      "client_ip": "",
-      "processing_time": 0,
-      "fee": "0",
-      "total_fee_vnd": 0,
-      "fees": {
-        "min_fee": 0,
-        "service_fee": 0
-      },
-      "payment_info": {
-        "bank_id": 970423,
-        "full_name": "NGUYEN VAN A",
-        "account_type": 1,
-        "account_number": "03815492701",
-        "transfer_note": "HSPAY REF 100001"
-      },
-      "pay_data": {
-        "bank_account_name": "NGUYEN VAN A",
-        "bank_account_number": "03815492701",
-        "bank_bin_code": "970423",
-        "bank_name": "MB Bank",
-        "bank_short_code": "MB",
-        "external_id": "",
-        "payment_link": "",
-        "qr_code": "",
-        "qr_image": ""
-      },
-      "callback": "https://yourapp.com/api/webhooks/payment",
-      "error": {
-        "details": "",
-        "error_code": "",
-        "error_message": "",
-        "retryable": false,
-        "source": 0,
-        "timestamp": ""
-      },
-      "created_at": {
-        "seconds": 1700000000,
-        "nanos": 0
-      },
-      "updated_at": {
-        "seconds": 1700000030,
-        "nanos": 0
-      },
-      "expired_at": {
-        "seconds": 1700000900,
-        "nanos": 0
-      },
-      "note": "",
+      "outcome": "1000000",
       "outcome_currency": "VND",
-      "purpose": "",
-      "refund_address": ""
+      "rate": "25996",
+      "original_rate": "26100",
+      "fee": "5000",
+      "fees": { "min_fee": 5000, "service_fee": 5000 },
+      "total_fee_vnd": 5000,
+      "provider": 7,
+      "payment_info": {
+        "bank_id": 3,
+        "account_type": 1,
+        "account_number": "0123456789",
+        "full_name": "NGUYEN VAN A",
+        "qr_code": "000201010211385700...",
+        "qr_type": "VIETQR"
+      },
+      "reference_no": "PAYOUT-VN-001",
+      "created_at": { "seconds": 1797009085, "nanos": 663734000 },
+      "expired_at": { "seconds": 1797009385, "nanos": 662745000 }
     }
   }
 }

@@ -23,7 +23,7 @@ Partners can calculate the final amount for a given input amount and order type.
 </ParamField>
 
 <ParamField body="amount" type="string" required>
-  Input amount to calculate. In `currency` for deposit orders, USD for withdrawal orders. Amounts follow the decimal places of the currency: VND 0, PHP 2.
+  Input amount to calculate. For a deposit order it is in `currency`; for a withdrawal order it is in tokens. Setting `reverse` to `true` swaps this, so `amount` becomes the outcome you want and the response returns the input needed. Fiat amounts follow the decimal places of the currency: VND 0, PHP 2.
 </ParamField>
 
 <ParamField body="currency" type="string">

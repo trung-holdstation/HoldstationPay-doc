@@ -74,6 +74,19 @@ Partners can query a list of their payment orders with optional filtering by sta
   Filter by a list of partner reference numbers.
 </ParamField>
 
+## Order State Values
+
+| Value | Name | Description |
+|---|---|---|
+| `1` | Created | Created, not yet processed. Withdraw orders start here, pending partner confirmation |
+| `2` | Processing | Being processed |
+| `3` | Completed | Completed successfully |
+| `4` | Failed | Failed |
+| `5` | Closed | Closed |
+| `6` | Refunded | Bank payout was rejected after the crypto arrived; the crypto was returned |
+| `7` | Sanctioned | Held by sanctions screening |
+| `8` | Rejected | Rejected by an operator after manual review |
+
 ## Processing State Values
 
 | Value | Name | Description |
@@ -85,12 +98,18 @@ Partners can query a list of their payment orders with optional filtering by sta
 | `14` | DepositCryptoConfirmed | USDT transfer confirmed |
 | `15` | DepositCryptoFailed | USDT transfer failed |
 | `16` | DepositFiatWaitingForApproval | Fiat payment pending manual approval |
+| `17` | DepositNeedToReview | Fiat received; sender name needs operator review |
+| `18` | DepositReviewRejected | Operator rejected the order after review |
 | `20` | WithdrawCryptoPending | Waiting for user to transfer USDT |
 | `21` | WithdrawCryptoConfirmed | USDT transfer confirmed on-chain |
 | `22` | WithdrawCryptoFailed | USDT transfer failed |
 | `23` | WithdrawFiatPending | Waiting for VND bank transfer |
 | `24` | WithdrawFiatConfirmed | VND bank transfer confirmed |
 | `25` | WithdrawFiatFailed | VND bank transfer failed |
+| `31` | WithdrawFundQueued | Confirmed by partner; queued for disbursement |
+| `32` | WithdrawFundProcessing | The payout is being processed |
+| `33` | WithdrawFundSent | Sent to the recipient |
+| `34` | WithdrawFundFailed | The payout failed |
 
 <ResponseExample>
 ```json 200

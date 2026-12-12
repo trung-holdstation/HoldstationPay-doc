@@ -15,6 +15,7 @@ Holdstation Pay uses specific order states and processing states to track the st
 | **Failed**     | 4     | Order has failed                                                                                     |
 | **Closed**     | 5     | Order has been closed                                                                                |
 | **Refunded**   | 6     | Bank payout was rejected after the crypto was received; the crypto was sent back to `refund_address`  |
+| **Sanctioned** | 7     | Order was held by sanctions screening                                                                |
 | **Rejected**   | 8     | Order was rejected by an operator after manual review                                                |
 
 ```mermaid
